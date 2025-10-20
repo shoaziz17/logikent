@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar & Wind Energy Solutions</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+
+
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #1a4d8f;
+        --secondary-color: #28a745;
+        --accent-color: #ff6b35;
+        --dark-color: #2d3e50;
+        --light-color: #f8f9fa;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--dark-color);
+        overflow-x: hidden;
+      }
+
+      .navbar {
+        transition: all 0.3s;
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .navbar-brand img {
+        transition: all 0.3s;
+        width: 180px;
+      }
+
+      .nav-link {
+        color: var(--dark-color) !important;
+        font-weight: 500;
+        position: relative;
+        margin: 0 15px;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-color);
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("img/herosection.jpg") center/cover fixed;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -10%;
+        width: 120%;
+        height: 100px;
+        background: white;
+        transform: rotate(3deg);
+        z-index: 1;
+      }
+
+      .btn-custom {
+        background: var(--primary-color);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-custom:hover {
+        color: var(--primary-color);
+        background: transparent;
+        transform: translateY(-3px);
+      }
+
+      .service-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .service-card-content {
+        color: white;
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .service-icon {
+        transform: scale(1.2);
+        color: white !important;
+      }
+
+      .service-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #1a4d8f, #28a745);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card .card-body {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .card-body {
+        color: white;
+      }
+
+      .service-icon {
+        transition: all 0.3s;
+        color: #1a4d8f !important;
+      }
+
+      .service-card:hover .service-icon {
+        color: white !important;
+        transform: scale(1.15);
+      }
+
+      .icon-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 50%;
+        background: rgba(26, 77, 143, 0.1);
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .icon-wrapper {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .vision-card {
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vision-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+      }
+
+      .vision-card:hover::before {
+        opacity: 1;
+      }
+
+      .vision-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .vision-card .icon-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 50%;
+        background: rgba(26, 77, 143, 0.1);
+        transition: all 0.3s ease;
+        z-index: 2;
+      }
+
+      .vision-card:hover .icon-wrapper {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .vision-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        z-index: 2;
+      }
+
+      .vision-card:hover i {
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .vision-card h4 {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .vision-card:hover h4 {
+        color: white;
+      }
+
+      .vision-card p {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .vision-card:hover p {
+        color: white;
+      }
+
+      .list-unstyled li {
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover .list-unstyled li {
+        transform: translateX(5px);
+      }
+
+      .vision-card {
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        padding: 2rem;
+        transition: transform 0.3s ease;
+        text-align: center;
+      }
+
+      .vision-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .vision-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .about-section {
+        position: relative;
+        padding: 8rem 0;
+        background: linear-gradient(to right, var(--light-color), #ffffff);
+      }
+
+      .about-image {
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        transform: rotate(3deg);
+        transition: all 0.3s;
+      }
+
+      .about-image:hover {
+        transform: rotate(0);
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        position: relative;
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 2px;
+      }
+
+      footer {
+        background: var(--dark-color);
+        padding: 5rem 0 2rem;
+        position: relative;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: var(--dark-color);
+        transform: rotate(-3deg);
+        z-index: -1;
+      }
+
+      @media (max-width: 768px) {
+        .navbar-brand img {
+          width: 140px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .hero-section::after {
+          bottom: -30px;
+          height: 60px;
+        }
+      }
+
+       /* Partners Section Styles */
+  .partners-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .partners-section::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #f8f9fa;
+    transform: rotate(3deg);
+    z-index: 1;
+  }
+  
+  .partner-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .partner-card img {
+    max-width: 100%;
+    max-height: 60px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+  }
+  
+  .partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .partner-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+  
+  .partner-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(26, 77, 143, 0.9);
+    color: white;
+    text-align: center;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-size: 0.8rem;
+  }
+  
+  .partner-card:hover .partner-overlay {
+    transform: translateY(0);
+  }
+  
+  @media (max-width: 768px) {
+    .partner-card {
+      height: 100px;
+      padding: 15px;
+    }
+    
+    .partner-card img {
+      max-height: 50px;
+    }
+  }
+
+
+
+
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+   
+  <!-- Navbar -->
+<!-- Navbar -->
+ 
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="img/logo/solwind_logo.png" alt="Solwind Energy" class="img-fluid">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Your existing nav items -->
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-translate12="home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="products.html" data-translate12="products">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="o&m.html" data-translate12="O&M">O&M</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="scada.html" >Scada</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact" data-translate12="contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="team.html" data-translate12="our_team">Our Team</a>
+        </li>
+        
+        <!-- SolarCleano-style Language Switcher -->
+        <li class="nav-item dropdown ms-lg-3">
+          <a class="nav-link lang-switcher" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="lang-flag me-1">🇬🇧</span>
+            <span class="lang-code">EN</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end lang-dropdown" aria-labelledby="languageDropdown">
+            <li>
+              <a class="dropdown-item" href="#" data-lang="en">English</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#" data-lang="ru">Русский</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#" data-lang="uz">O'zbekcha</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<iframe src="https://mirzajonov.pythonanywhere.com/" style="width: 100%; height: 100vh; border: none;"></iframe>
+    <!-- End Navbar -->
+    <!-- Hero Section -->                   

@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'dropDownMenu';
+    src:
+        url('dropDownMenu.ttf?tzovyr') format('truetype'),
+        url('dropDownMenu.woff?tzovyr') format('woff'),
+        url('dropDownMenu.svg?tzovyr#dropDownMenu') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}

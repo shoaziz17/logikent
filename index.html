@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logistic Uzbekistan</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+
+
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #1a4d8f;
+        --secondary-color: #28a745;
+        --accent-color: #ff6b35;
+        --dark-color: #2d3e50;
+        --light-color: #f8f9fa;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--dark-color);
+        overflow-x: hidden;
+      }
+
+      .navbar {
+        transition: all 0.3s;
+        background: rgba(255, 255, 255, 0.95);
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        min-height: 64px;
+        height: 64px; /* Fixed height */
+        padding-top: 0;
+        padding-bottom: 0;
+        overflow: visible; /* <-- Change this line */
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar .container {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.navbar-brand img {
+  height: 240px; /* Or any height you want */
+  width: auto;
+  margin-right: 10px;
+  object-fit: contain;
+  display: block;
+  /* Optionally allow logo to overflow visually */
+  margin-top: -8px;
+  margin-bottom: -8px;
+}
+
+@media (max-width: 768px) {
+  .navbar-brand img {
+    height: 36px;
+  }
+}
+
+      .nav-link {
+        color: var(--dark-color) !important;
+        font-weight: 500;
+        position: relative;
+        margin: 0 15px;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-color);
+        transition: width 0.3s;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("img/logikent/4.jpg") center/cover fixed;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -10%;
+        width: 120%;
+        height: 100px;
+        background: white;
+        transform: rotate(3deg);
+        z-index: 1;
+      }
+
+      .btn-custom {
+        background: var(--primary-color);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-custom:hover {
+        color: var(--primary-color);
+        background: transparent;
+        transform: translateY(-3px);
+      }
+
+      .service-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .service-card-content {
+        color: white;
+      }
+
+      .service-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .service-icon {
+        transform: scale(1.2);
+        color: white !important;
+      }
+
+      .service-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #1a4d8f, #28a745);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card .card-body {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .card-body {
+        color: white;
+      }
+
+      .service-icon {
+        transition: all 0.3s;
+        color: #1a4d8f !important;
+        margin-top: 18px;
+      }
+
+      .service-card:hover .service-icon {
+        color: white !important;
+        transform: scale(1.15);
+      }
+
+      .icon-wrapper {
+        width: 80px;
+        height: 80px;
+        position: relative;
+        display: inline-block;
+        border-radius: 50%;
+        background: rgba(26, 77, 143, 0.1);
+        transition: all 0.3s;
+      }
+
+      .service-card:hover .icon-wrapper {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .vision-card {
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        padding: 15px;
+        transition: all 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vision-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+      }
+
+      .vision-card:hover::before {
+        opacity: 1;
+      }
+
+      .vision-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .vision-card .icon-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 50%;
+        background: rgba(26, 77, 143, 0.1);
+        transition: all 0.3s ease;
+        z-index: 2;
+      }
+
+      .vision-card:hover .icon-wrapper {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .vision-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        z-index: 2;
+      }
+
+      .vision-card:hover i {
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .vision-card h4 {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .vision-card:hover h4 {
+        color: white;
+      }
+
+      .vision-card p {
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .vision-card:hover p {
+        color: white;
+      }
+
+      .list-unstyled li {
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover .list-unstyled li {
+        transform: translateX(5px);
+      }
+
+      .vision-card {
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        padding: 2rem;
+        transition: transform 0.3s ease;
+        text-align: center;
+      }
+
+      .vision-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .vision-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .about-section {
+        position: relative;
+        padding: 8rem 0;
+        background: linear-gradient(to right, var(--light-color), #ffffff);
+      }
+
+      .about-image {
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        transform: rotate(3deg);
+        transition: all 0.3s;
+      }
+
+      .about-image:hover {
+        transform: rotate(0);
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        position: relative;
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 2px;
+      }
+
+      footer {
+        background: #06063b;
+        padding: 5rem 0 2rem;
+        position: relative;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: #06063b;
+        transform: rotate(-3deg);
+        z-index: -1;
+      }
+
+      @media (max-width: 768px) {
+        .navbar-brand img {
+          width: 140px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .hero-section::after {
+          bottom: -30px;
+          height: 60px;
+        }
+      }
+
+       /* Partners Section Styles */
+  .partners-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .partners-section::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #f8f9fa;
+    transform: rotate(3deg);
+    z-index: 1;
+  }
+  
+  .partner-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .partner-card img {
+    max-width: 100%;
+    max-height: 60px;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+  }
+  
+  .partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .partner-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+  
+  .partner-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(26, 77, 143, 0.9);
+    color: white;
+    text-align: center;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-size: 0.8rem;
+  }
+  
+  .partner-card:hover .partner-overlay {
+    transform: translateY(0);
+  }
+  
+  @media (max-width: 768px) {
+    .partner-card {
+      height: 100px;
+      padding: 15px;
+    }
+    
+    .partner-card img {
+      max-height: 50px;
+    }
+  }
+
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+   
+  <!-- Navbar -->
+<!-- Navbar -->
+ 
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="img/logikent/logo text.png" alt="Logikent" class="img-fluid">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Your existing nav items -->
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-translate12="home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact" data-translate12="contact">Contact Us</a>
+        </li>
+        <!-- SolarCleano-style Language Switcher -->
+        <li class="nav-item dropdown ms-lg-3">
+          <a class="nav-link lang-switcher dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="lang-flag me-1">🇬🇧</span>
+            <span class="lang-code">EN</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end lang-dropdown" aria-labelledby="languageDropdown">
+            <li>
+              <a class="dropdown-item" href="#" data-lang="en">English</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#" data-lang="ru">Русский</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#" data-lang="uz">O'zbekcha</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <!-- End Navbar -->
+   
+   
+    <!-- Hero Section -->
+    <section id="home" class="hero-section text-white text-center">
+  <div class="container">
+    <h1 class="display-4 mb-4" data-translate12="hero-title"></h1>
+    <p class="lead mb-4" data-translate12="hero_subtitle">
+    </p>
+    <a href="#contact">
+      <button class="btn btn-custom btn-lg px-5" data-translate12="contact-us"></button>
+    </a>
+  </div>
+</section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img
+              src="img/logikent/2.jpg"
+              alt="About Us"
+              class="about-image img-fluid"
+            />
+          </div>
+          <div class="col-lg-6">
+            <h2 data-translate12="main-title" class="section-title" ></h2>
+           
+            <div class="about-text" >
+              <p data-translate12="main-description" class="mb-4" ></p>
+              <ul class="list-unstyled" >
+                <li class="mb-3" >
+                  <i class="fas fa-check-circle text-success me-2" ></i>
+                <i data-translate12="main-cert1">   </i> 
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-certificate text-primary me-2"></i>
+                  <i data-translate12="main-cert2"></i>
+                </li>
+                <li class="mb-3">
+                  <i class="fas fa-leaf text-secondary me-2"></i>
+                  <i data-translate12="main-cert3"></i>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-12 text-center">
+            <h2 class="display-5 fw-bold mb-3" data-translate12="service-title"></h2>
+            <p class="lead text-muted" data-translate12="service-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+        
+          
+          <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i
+                    class="fa-solid fa-plane-circle-check fa-3x service-icon text-primary"
+                  ></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card1-title"></h3>
+                <p class="text-muted mb-4" data-translate12="service-card1-text"></p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card1-list1"></i>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i> 
+                     <i data-translate12="service-card1-list2"> </i>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                     <i data-translate12="service-card1-list3"></i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+      
+          <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i
+                    class="fa-solid fa-truck-fast fa-3x service-icon text-success"
+                  ></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card2-title"></h3>
+                <p class="text-muted mb-4" data-translate12="service-card2-text"></p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    >  <i data-translate12="service-card2-list1"></i>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card2-list2"></i>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                     <i data-translate12="service-card2-list3"></i>
+                  </li>
+                   <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                     <i data-translate12="service-card2-list4"></i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        
+           <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i
+                    class="fa-solid fa-train fa-3x service-icon text-warning"
+                  ></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card6-title"></h3>
+                <p class="text-muted mb-4" data-translate12="service-card6-text"></p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                 <i data-translate12="service-card6-list1"> </i>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card6-list2"></i>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card6-list3"></i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+    
+          <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i class="fa-solid fa-door-open fa-3x service-icon text-info"></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card4-title"></h3>
+                <p class="text-muted mb-4" data-translate12="service-card4-text">
+                </p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    >    <i data-translate12="service-card4-list1"></i>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card4-list2"></i>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    > <i data-translate12="service-card4-list3"></i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+   
+          <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i
+                    class="fa-solid fa-location-crosshairs fa-3x service-icon text-primary"
+                  ></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card5-title"> </h3>
+                <p class="text-muted mb-4" data-translate12="service-card5-text"></p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                   <i data-translate12="service-card5-list1"> </i>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    >  <i data-translate12="service-card5-list2">  </i> 
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i
+                    >    <i data-translate12="service-card5-list3"> </i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+    
+        
+           <div class="col-md-4">
+            <div class="service-card card text-center border-0 h-100">
+              <div class="card-body p-4">
+                <div class="icon-wrapper mb-4">
+                  <i class="fa-solid fa-users fa-3x service-icon text-danger"></i>
+                </div>
+                <h3 class="h4 mb-3 fw-semibold" data-translate12="service-card3-title"></h3>
+                <p class="text-muted mb-4" data-translate12="service-card3-text"></p>
+                <ul class="list-unstyled text-start ps-3">
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span data-translate12="service-card3-list1"></span>
+                  </li>
+                  <li class="mb-2">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span data-translate12="service-card3-list2"></span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span data-translate12="service-card3-list3"></span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <span data-translate12="service-card3-list4"></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!--Countries Section -->
+
+    <section class="py-5 bg-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left Side: Text Content -->
+      <div class="col-lg-6">
+        <h2 class="section-title mb-3" data-translate12="consolidation-title" style="text-align:left;"></h2>
+        <h4 class="mb-3 text-primary" data-translate12="consolidation-subtitle"></h4>
+        <p class="mb-4 lead" data-translate12="consolidation-description">
+        </p>
+        <div class="mb-4">
+          <h5 class="fw-bold mb-2 text-success" data-translate12="consolidation-card1-title">Benefits of Consolidation:</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <i class="fas fa-check-circle text-success me-2"></i>
+              <span data-translate12="consolidation-card1-text1"></span></span>
+            </li>
+            <li class="mb-2">
+              <i class="fas fa-check-circle text-success me-2"></i>
+              <span data-translate12="consolidation-card1-text2"></span>
+            </li>
+         
+          
+          </ul>
+        </div>
+        <div>
+          <h5 class="fw-bold mb-2 text-primary" data-translate12="consolidation-card2-title"></h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <i class="fas fa-warehouse text-secondary me-2"></i>
+              <span data-translate12="consolidation-card2-text1"></span></span>
+            </li>
+            <li class="mb-2">
+              <i class="fas fa-search text-secondary me-2"></i>
+              <span data-translate12="consolidation-card2-text2"></span>
+            </li>
+            <li class="mb-2">
+              <i class="fas fa-file-signature text-secondary me-2"></i>
+              <span data-translate12="consolidation-card2-text3"></span>
+            </li>
+            <li class="mb-2">
+              <i class="fas fa-shipping-fast text-secondary me-2"></i>
+              <span data-translate12="consolidation-card2-text4"></span>
+            </li>
+          
+          </ul>
+        </div>
+      </div>
+      <!-- Right Side: Image -->
+      <div class="col-lg-6 text-center">
+        <img src="img/logikent/7.jpg" alt="Consolidation Services" class="img-fluid rounded shadow" style="max-width: 90%;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Vision, Values, and Mission -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="section-title" data-translate12="mission-title"></h2>
+        <div class="row g-4">
+          <!-- Vision Card -->
+          <div class="col-md-4">
+            <div class="vision-card">
+              <div class="icon-wrapper mb-4">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h4 data-translate12="mission-card1-title"></h4>
+              <p data-translate12="mission-card1-text"></p>
+            </div>
+          </div>
+          <!-- Values Card -->
+          <div class="col-md-4">
+            <div class="vision-card">
+              <div class="icon-wrapper mb-4">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <h4 data-translate12="mission-card2-title"></h4>
+              <p data-translate12="mission-card2-text"></p>
+            </div>
+          </div>
+          <!-- Mission Card -->
+          <div class="col-md-4">
+            <div class="vision-card">
+              <div class="icon-wrapper mb-4">
+                <i class="fas fa-gem"></i>
+              </div>
+              <h4 data-translate12="mission-card3-title"></h4>
+              <p data-translate12="mission-card3-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- Partners Section -->
+<!-- <section class="partners-section py-5 py-lg-7 bg-light">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="section-title" data-translate12="partners-title"></h2>
+        <p class="lead text-muted" data-translate12="partners-subtitle"></p>
+      </div>
+    </div>
+    
+    <div class="row g-4 align-items-center justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.astronergy.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/astro_logo.png" alt="Astronergy" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>Astronergy</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.byd.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/BYD-Logo.png" alt="BYD" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>BYD</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.jasolar.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/jasoloar-logopng.png" alt="JA Solar" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>JA Solar</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.resunsolar.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/resun_logo.png" alt="Resun" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>Resun</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.sangobuild.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/sangobuild_logo-Photoroom (1).png" alt="Sangobuild" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>Sangobuild</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.twsolar.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/tw-solar logo.webp" alt="TW Solar" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>TW Solar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.longi.com/en/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/longi_logo.png" alt="LONGI" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>LONGI</p>
+          </div   >
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="partner-card">
+          <a href="https://www.hopewind.com/" target="_blank" rel="noopener noreferrer">
+            <img src="img/partners/hopewind_logo.png" alt="Hopewind" class="img-fluid">
+          </a>
+          <div class="partner-overlay">
+            <p>Hopewind</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+    
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-5 bg-light">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-12 text-center">
+            <h2 class="section-title" data-translate12="get_in_touch"></h2>
+            <p class="lead text-muted" data-translate12="contact-desc">
+             
+            </p>
+          </div>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <!-- Contact Details & Map -->
+          <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <!-- Contact Details -->
+                  <div class="col-md-6">
+                    <h4 class="mb-4" data-translate12="contact-card-title"></h4>
+                    <ul class="list-unstyled">
+                      <li class="mb-3">
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                        <a href="https://maps.app.goo.gl/qJoqLkNiFZ64Pj1j6" data-translate12="contact-card-address">
+                          </a
+                        >
+                      </li>
+                      <li class="mb-3">
+                        <a href="tel:+998785550105" 
+                          ><i class="fas fa-phone text-primary me-2"></i>+(998) 97 733-79-58</a>
+                      </li>
+                      <li class="mb-3">
+                        <a href="mailto:info@logikent.uz">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        info@logikent.uz
+                        </a></li>
+                        <li class="mb-3">
+                        <a href="mailto:sales@logikent.uz">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        sales@logikent.uz
+                        </a></li>
+                      <li class="mb-3">
+                        <i class="fas fa-clock text-primary me-2"></i>
+                   <label data-translate12="contact-card-hours"></label> 
+                      </li>
+                    </ul>
+                    <div class="mt-4">
+
+                      <h5 data-translate12="contact-card-follow"> </h5>
+                      <!-- Social Media Icons -->
+                  
+                      <div class="social-icons">
+                         
+                        <a href="#" class="text-primary me-3"
+                          ><i class="fab fa-facebook"></i
+                        ></a>
+                        <a href="https://t.me/Res_hub_uz" class="text-primary me-3" target="_blank" rel="noopener noreferrer"
+                          ><i class="fa-brands fa-telegram"></i
+                        ></a>
+
+                        
+                        <a href="#" class="text-primary me-3"
+                          ><i class="fab fa-linkedin"></i
+                        ></a>
+                        <a href="https://www.instagram.com/solwindenergy.uz/" class="text-primary" target="_blank" rel="noopener noreferrer">
+                          <i class="fab fa-instagram"></i>
+                        </a>
+
+                        
+                        
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Map -->
+
+                  <div class="col-md-6">
+                    <h5 data-translate12="contact-card-location"></h5>
+                    <div class="map-container">
+                      <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2994.5954558616963!2d69.231038!3d41.361146000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDIxJzQwLjEiTiA2OcKwMTMnNTEuNyJF!5e0!3m2!1sen!2s!4v1742204685500!5m2!1sen!2s"
+                        width="100%"
+                        height="250"
+                        style="border: 0"
+                        allowfullscreen=""
+                        loading="lazy"
+                      ></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h5 class="mb-4">LOGIKENT</h5>
+            <p class="opacity-75" data-translate12="footer-text">
+  
+            </p>
+          </div>
+
+          <div class="col-lg-4">
+            <h5 class="mb-4" data-translate12="footer-connect"></h5>
+            <div class="social-icons">
+            
+              <a href="#" class="text-white me-3"
+                ><i class="fa-brands fa-telegram"></i
+              ></a>
+             
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook"></i
+              ></a>
+
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-5 pt-4 border-top border-secondary">
+          <p class="mb-0 opacity-75" data-translate12="footer-copyright">
+            &copy; 2025 Logikent. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer> 
+
+    <!-- Scripts -->
+
+    
+<script src="script3.js"></script>    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+ <script>
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 100) {
+          navbar.style.boxShadow = "0 2px 15px rgba(0, 0, 0, 0.1)";
+        } else {
+          navbar.style.boxShadow = "none";
+        }
+      });
+
+      // Service card hover effect
+      document.querySelectorAll(".service-card").forEach((card) => {
+        card.addEventListener("mouseover", () => {
+          card.style.transform = "translateY(-10px) scale(1.02)";
+        });
+
+        card.addEventListener("mouseout", () => {
+          card.style.transform = "translateY(0) scale(1)";
+        });
+      });
+
+
+        // Partner logo animation
+  $(document).ready(function() {
+    $('.partner-card').each(function(i) {
+      $(this).delay(i * 100).animate({
+        opacity: 1
+      }, 400);
+    });
+  });
+
+    </script>
+<script>
+let translations = {};
+let currentLang = "en";
+
+// Load translations.json
+fetch('translations.json')
+  .then(response => response.json())
+  .then(data => { translations = data; });
+
+// Update all elements with data-i18n
+function setLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-translate12]').forEach(el => {
+    const key = el.getAttribute('data-translate12');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+  // Update flag and code in navbar
+  const flagMap = { en: "🇬🇧", ru: "🇷🇺", uz: "🇺🇿" };
+  document.querySelector('.lang-flag.me-1').textContent = flagMap[lang];
+  document.querySelector('.lang-code').textContent = lang.toUpperCase();
+}
+
+// Listen for dropdown clicks
+document.querySelectorAll('.dropdown-item').forEach(item => {
+  item.addEventListener('click', function(e) {
+    e.preventDefault();
+    let lang = "en";
+    if (this.textContent.includes("O'zbekcha")) lang = "uz";
+    else if (this.textContent.includes("Русский")) lang = "ru";
+    setLanguage(lang);
+  });
+});
+</script>
+<script>
+  let currentLang = localStorage.getItem("language") || "en";
+
+async function loadTranslations(lang) {
+  const response = await fetch("translations.json");
+  const translations = await response.json();
+
+  document.querySelectorAll("[data-translate12]").forEach((element) => {
+    const key = element.getAttribute("data-translate12");
+    element.innerText = translations[lang][key] || key;
+  });
+
+  document.querySelector(".lang-code").innerText = lang.toUpperCase();
+  document.querySelector(".lang-flag").innerText =
+    lang === "ru" ? "🇷🇺" : lang === "uz" ? "🇺🇿" : "🇬🇧";
+
+  localStorage.setItem("language", lang);
+}
+
+document.querySelectorAll(".dropdown-item").forEach((item) => {
+  item.addEventListener("click", function () {
+    const selectedLang = this.getAttribute("data-lang");
+    loadTranslations(selectedLang);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadTranslations(currentLang);
+});
+
+</script>
+
+
+  </body>
+</html>
